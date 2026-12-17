@@ -149,13 +149,13 @@ func (bs *BackingServices) bootstrapRabbit() error {
 		if err != nil {
 			return fmt.Errorf("AMQP dial: %w", err)
 		}
-		defer conn.Close()
+		defer conn.Close() //nolint:errcheck
 
 		ch, err := conn.Channel()
 		if err != nil {
 			return fmt.Errorf("open channel: %w", err)
 		}
-		defer ch.Close()
+		defer ch.Close() //nolint:errcheck
 
 		err = ch.ExchangeDeclare("bs-healthcheck", amqp.ExchangeTopic,
 			true, false, false, false, nil)
